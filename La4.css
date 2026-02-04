@@ -1,0 +1,53 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body{
+    width: 100%;
+    height: 100%;
+}
+
+.gallary{
+    width: 100vw;
+    height: 100vh;                  /* ⭐ เต็มจอ */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* ปรับจำนวนคอลัมน์ได้ */
+}
+
+.img-container{
+    overflow: hidden;
+}
+
+.img-container img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* ⭐ เต็มช่อง ไม่ยืด */
+    display: block;
+}
+
+
+.modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;              /* ⭐ ซ่อน */
+    pointer-events: none;    /* ⭐ คลิกไม่ได้ */
+    transition: 0.3s;
+    z-index: 999;            /* ⭐ กันโดนทับ */
+}
+
+.modal.open{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.full-image{
+    max-width: 90%;
+    max-height: 85%;
+}
